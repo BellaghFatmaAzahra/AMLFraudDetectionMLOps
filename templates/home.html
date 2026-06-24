@@ -1,50 +1,66 @@
 <html>
 <body>
     <div class="login">
-       <h1>Money Laundary Detector</h1>
+       <h1>Détecteur de blanchiment d'argent</h1>
    
        <form action="{{ url_for('predict_datapoint')}}" method="post">
         <h2>
-            <legend>Anti Money Laundering Detection</legend>
+            <legend>Détection de blanchiment d'argent</legend>
         </h2>
-        <div class="form-group">
-            <label for="from_bank">Bank where transaction originates:</label>
-            <input type="text" id="from_bank" name="from_bank" placeholder="Enter Numeric code (int)">
-        </div>
-        <div class="form-group">
-            <label for="account"> Code for account where transaction originates:</label>
-            <input type="text" id="account" name="account" placeholder="Enter code (str)">
-        </div>
-        <div class="form-group">
-            <label for="to_bank">Bank where transaction ends:</label>
-            <input type="text" id="to_bank" name="to_bank" placeholder="Enter Numeric code (int)">
-        </div>
-        <div class="form-group">
-            <label for="account_1"> Code for account where transaction ends:</label>
-            <input type="text" id="account_1" name="account_1" placeholder="Enter code (str)">
-        </div>
-        <div class="form-group">
-            <label for="amount_received"> Monetary amount received:</label>
-            <input type="text" id="amount_received" name="amount_received" placeholder="Enter the amount (float)">
-        </div>
-        <div class="form-group">
-            <label for="receiving_currency"> Currency such as dollars, euros etc.:</label>
-            <input type="text" id="receiving_currency" name="receiving_currency" placeholder="Enter currency (str)">
-        </div>
-        <div class="form-group">
-            <label for="payment_currency"> Currency such as dollars, euros etc.:</label>
-            <input type="text" id="payment_currency" name="payment_currency" placeholder="Enter currency (str)">
-        </div>
-        <div class="form-group">
-            <label for="payment_format"> How transaction was conducted:</label>
-            <input type="text" id="payment_format" name="payment_format" placeholder="Enter transaction type (str)">
-        </div>
-        <div style="clear:both;"></div>
-            <input class="btn btn-primary" type="submit" value="Predict whether the transactions is Fraud or not" required />
-    </form>
-    <h2>
-       The prediction is {{results}}
-    </h2>
-   <body>
-</html>
 
+        <div class="form-group">
+            <label for="from_bank">Banque où la transaction commence :</label>
+            <input type="text" id="from_bank" name="from_bank" placeholder="Entrer un code numérique (int)">
+        </div>
+
+        <div class="form-group">
+            <label for="account">Code du compte expéditeur :</label>
+            <input type="text" id="account" name="account" placeholder="Entrer un code (str)">
+        </div>
+
+        <div class="form-group">
+            <label for="to_bank">Banque où la transaction se termine :</label>
+            <input type="text" id="to_bank" name="to_bank" placeholder="Entrer un code numérique (int)">
+        </div>
+
+        <div class="form-group">
+            <label for="account_1">Code du compte destinataire :</label>
+            <input type="text" id="account_1" name="account_1" placeholder="Entrer un code (str)">
+        </div>
+
+        <div class="form-group">
+            <label for="amount_received">Montant reçu :</label>
+            <input type="text" id="amount_received" name="amount_received" placeholder="Entrer le montant (float)">
+        </div>
+
+        <div class="form-group">
+            <label for="receiving_currency">Devise reçue (USD, EUR, etc.) :</label>
+            <input type="text" id="receiving_currency" name="receiving_currency" placeholder="Entrer la devise (str)">
+        </div>
+
+        <div class="form-group">
+            <label for="payment_currency">Devise de paiement :</label>
+            <input type="text" id="payment_currency" name="payment_currency" placeholder="Entrer la devise (str)">
+        </div>
+
+        <div class="form-group">
+            <label for="payment_format">Mode de transaction :</label>
+            <input type="text" id="payment_format" name="payment_format" placeholder="Entrer le type de transaction (ex : virement)">
+        </div>
+
+        <div class="form-group">
+            <label for="day">Jour de la transaction :</label>
+            <input type="text" id="day" name="day" placeholder="Ex : Monday">
+        </div>
+
+        <div style="clear:both;"></div>
+
+        <input class="btn btn-primary" type="submit" value="Prédire si la transaction est frauduleuse ou non" required />
+    </form>
+
+    <h2>
+       La prédiction est : {{results}}
+    </h2>
+
+   </body>
+</html>

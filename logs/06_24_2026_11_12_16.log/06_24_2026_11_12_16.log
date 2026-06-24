@@ -1,0 +1,46 @@
+[ 2026-06-24 11:12:26,400] 97 werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8080
+ * Running on http://192.168.0.12:8080
+[ 2026-06-24 11:12:26,400] 97 werkzeug - INFO - [33mPress CTRL+C to quit[0m
+[ 2026-06-24 11:15:02,957] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 11:15:02] "GET / HTTP/1.1" 200 -
+[ 2026-06-24 11:15:04,159] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 11:15:04] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+[ 2026-06-24 11:15:46,318] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 11:15:46] "GET /predictdata HTTP/1.1" 200 -
+[ 2026-06-24 11:17:02,558] 875 app - ERROR - Exception on /predictdata [POST]
+Traceback (most recent call last):
+  File "C:\Users\etudiant\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\etudiant\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\etudiant\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\etudiant\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\etudiant\AMLFraudDetectionMLOps\app.py", line 17, in predict_datapoint
+    data = CustomData(
+        from_bank = request.form.get("from_bank"),
+    ...<6 lines>...
+        payment_format = request.form.get("payment_format")
+    )
+TypeError: CustomData.__init__() missing 1 required positional argument: 'day'
+[ 2026-06-24 11:17:02,585] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 11:17:02] "[35m[1mPOST /predictdata HTTP/1.1[0m" 500 -
+[ 2026-06-24 11:17:30,264] 875 app - ERROR - Exception on /predictdata [POST]
+Traceback (most recent call last):
+  File "C:\Users\etudiant\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\etudiant\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\etudiant\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\etudiant\AppData\Local\Programs\Python\Python314\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\etudiant\AMLFraudDetectionMLOps\app.py", line 17, in predict_datapoint
+    data = CustomData(
+        from_bank = request.form.get("from_bank"),
+    ...<6 lines>...
+        payment_format = request.form.get("payment_format")
+    )
+TypeError: CustomData.__init__() missing 1 required positional argument: 'day'
+[ 2026-06-24 11:17:30,266] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 11:17:30] "[35m[1mPOST /predictdata HTTP/1.1[0m" 500 -

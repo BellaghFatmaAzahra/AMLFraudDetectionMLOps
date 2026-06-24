@@ -1,155 +1,155 @@
-# Anti Money Laundering (AML) Fraud Detection
-**Executive Summary**
+# Détection de Fraude Anti-Blanchiment d'Argent (AML)
+**Résumé Exécutif**
 
-The "Anti-Money Laundering Fraud Detection" project aimed to detect fraudulent transactions using classification machine learning algorithms, including Random Forest, AdaBoost, and XGBoost. These machine learning models were trained using preprocessed data and evaluated with cross-validation technique to optimize the bias-variance trade-off. The models' hyperparameters were tuned using GridSearch and RandomSearch. Predictions were made using these models on both training and unseen (test) data, with the best-performing model selected based on recall (True Positive Rate) metrics.
+Le projet "Détection de Fraude Anti-Blanchiment d'Argent" vise à détecter les transactions frauduleuses en utilisant des algorithmes de classification par apprentissage automatique, notamment Random Forest, AdaBoost et XGBoost. Ces modèles d'apprentissage automatique ont été entraînés à l'aide de données prétraitées et évalués par validation croisée pour optimiser le compromis biais-variance. Les hyperparamètres des modèles ont été ajustés avec GridSearch et RandomSearch. Des prédictions ont été réalisées à l'aide de ces modèles sur les données d'entraînement et les données non vues (test), et le meilleur modèle a été sélectionné sur la base des métriques de rappel (Taux de Vrais Positifs).
 
-The best model was deployed on AWS using Docker, with ECR (Elastic Container Registry) utilized for containerization and an EC2 instance used for cloud deployment. The trained model was integrated into a CI/CD pipeline via GitHub Actions for continuous updates and real-time monitoring. MLflow was utilized for experiment tracking and performance comparison. Additionally, an interactive web interface was developed using Streamlit, enabling user-friendly interaction with the model and its visualizations.
-
-
-## Project Overview
-This project focuses on developing a machine learning system to identify potentially fraudulent transactions, addressing the critical challenge of money laundering, a multi-billion dollar problem. This project is essential for financial institutions aiming to improve their Anti-Money Laundering (AML) systems. Traditional automated algorithms have a high false positive rate: legitimate transactions incorrectly flagged as laundering. The converse is also a major problem -- false negatives, i.e. undetected laundering transactions. The project seeks to reduce both of these issues, enhancing the accuracy and effectiveness of AML systems.
-
-### Solution Approach
-Machine Learning: ML Classification Algorithms
-
-## Project Lifecycle
-		1. Understanding the Problem Statement
-		2. Data Collection
-		3. Data Checks to perform
-		4. Exploratory Data Analysis (EDA) 
-		5. Data Pre-Processing and Feature Engineering
-		6. Models cross-validation, tunning and training 
-		7. Choose Best Model based on desired metrics
-		8. Model deployment with CI/CD pipeline
-		9. Web interactive interface
-		10. Outcomes
-
-### 1. Understanding the Problem Statement
-The problem involves detecting money laundering activities, which are challenging because most automated algorithms have a high false positive rate: legitimate transactions incorrectly flagged as laundering. The converse is also a major problem -- false negatives, i.e. undetected laundering transactions. 
-
-### 2. Data Collection
-Data was sourced from Kaggle, providing a comprehensive dataset of transactions labeled as fraudulent (1) or legitimate (0).
-
-Data Source: https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml/data
-
-### 3. Data Checks to Perform
-Initial data validation included checking for missing values, inconsistencies, and anomalies to ensure data integrity.
-
-### 4. Exploratory Data Analysis (EDA)
-In-depth EDA was conducted to understand the distribution of features, detect patterns, and identify correlations between variables. Visualization techniques were employed to uncover hidden insights.
-
-### 5. Data Pre-Processing and Feature Engineering
-Data was cleaned and transformed to prepare it for model training. This included:
-- **Handling Missing Values:** Addressed any gaps in the data to ensure completeness.
-- **Encoding Categorical Variables:** Converted categorical variables into numerical formats, as machine learning models require numerical input.
-- **Normalizing Numerical Features:** Scaled numeric variables to ensure uniformity and improve model performance.
-
-Feature engineering was employed to create new variables that could enhance model performance. This process involved:
-- **Scaling Numeric Variables:** Ensured that numeric features were on a similar scale to prevent any one feature from dominating the model.
-- **Encoding Categorical Variables:** Transformed categorical data into numerical representations, enabling the model to process these features effectively.
-
-#### Multicollinearity Check
-- **Numerical Features:** Variance Inflation Factor (VIF) was calculated to identify multicollinearity among numerical features. Features with high VIF values were considered for removal or transformation.
-- **Categorical Features:** Chi-squared tests were conducted to evaluate the relationship between categorical features and the target variable. The null hypothesis (no association between features) and the alternative hypothesis (association exists) were tested to assess feature importance and avoid redundancy.
+Le meilleur modèle a été déployé sur AWS avec Docker, en utilisant ECR (Elastic Container Registry) pour la conteneurisation et une instance EC2 pour le déploiement dans le cloud. Le modèle entraîné a été intégré dans un pipeline CI/CD via GitHub Actions pour des mises à jour continues et une surveillance en temps réel. MLflow a été utilisé pour le suivi des expériences et la comparaison des performances. De plus, une interface web interactive a été développée avec Streamlit, permettant une interaction conviviale avec le modèle et ses visualisations.
 
 
-### 6. Models Cross-Validation, Tunning and Training
-Multiple machine learning models were built using classification algorithms: Random Forest, AdaBoost, and XGBoost. These models were cross-validated (`StratifiedKFold`) amd  hyperparameter tuned using `GridSearchCV`, and then trained using training dataset to find the best hyperparemeters for each model.  Now, each model was then configured with the best hyperparameters and finally trained using the training dataset. The trained models were then used to make predictions on both the training and test data.
+## Aperçu du Projet
+Ce projet se concentre sur le développement d'un système d'apprentissage automatique pour identifier les transactions potentiellement frauduleuses, en répondant au défi critique du blanchiment d'argent, un problème de plusieurs milliards de dollars. Ce projet est essentiel pour les institutions financières souhaitant améliorer leurs systèmes Anti-Blanchiment d'Argent (AML). Les algorithmes automatisés traditionnels ont un taux élevé de faux positifs : des transactions légitimes incorrectement signalées comme du blanchiment. L'inverse est également un problème majeur -- les faux négatifs, c'est-à-dire les transactions de blanchiment non détectées. Le projet cherche à réduire ces deux problèmes, en améliorant la précision et l'efficacité des systèmes AML.
 
-### 7. Model Selection - choosing best model
-The previous trained models with best hyperparamters were evaluated based on accuracy, precision, recall, and F1-score metrics. For this project, `Recall` (True positive Rate), was chosen as the final evaluation metric since minimizing `false negatives` is crucial for detecting fraudulent transactions. The best model was selected based on its recall performance.
+### Approche de la Solution
+Apprentissage Automatique : Algorithmes de Classification ML
 
-### 8. Deployment
-The final model was containerized using Docker and deployed on AWS. Continuous Integration/Continuous Deployment (CI/CD) pipelines were set up using GitHub Actions and AWS services. The deployment process involved the following steps:
+## Cycle de Vie du Projet
+		1. Compréhension de l'Énoncé du Problème
+		2. Collecte des Données
+		3. Vérifications des Données à effectuer
+		4. Analyse Exploratoire des Données (EDA)
+		5. Pré-traitement des Données et Ingénierie des Caractéristiques
+		6. Validation croisée, ajustement et entraînement des modèles
+		7. Choisir le Meilleur Modèle selon les métriques souhaitées
+		8. Déploiement du modèle avec pipeline CI/CD
+		9. Interface web interactive
+		10. Résultats
 
-**Notes**: 
-Finally run the following command to test in local after buling prediction pipeline for web interface using FastAPI or streamlit
+### 1. Compréhension de l'Énoncé du Problème
+Le problème consiste à détecter les activités de blanchiment d'argent, ce qui est difficile car la plupart des algorithmes automatisés ont un taux élevé de faux positifs : des transactions légitimes incorrectement signalées comme du blanchiment. L'inverse est également un problème majeur -- les faux négatifs, c'est-à-dire les transactions de blanchiment non détectées.
+
+### 2. Collecte des Données
+Les données ont été obtenues depuis Kaggle, fournissant un ensemble complet de transactions étiquetées comme frauduleuses (1) ou légitimes (0).
+
+Source de données : https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml/data
+
+### 3. Vérifications des Données à Effectuer
+La validation initiale des données comprenait la vérification des valeurs manquantes, des incohérences et des anomalies pour garantir l'intégrité des données.
+
+### 4. Analyse Exploratoire des Données (EDA)
+Une EDA approfondie a été réalisée pour comprendre la distribution des caractéristiques, détecter des modèles et identifier les corrélations entre les variables. Des techniques de visualisation ont été utilisées pour révéler des informations cachées.
+
+### 5. Pré-traitement des Données et Ingénierie des Caractéristiques
+Les données ont été nettoyées et transformées pour les préparer à l'entraînement du modèle. Cela comprenait :
+- **Gestion des Valeurs Manquantes :** Traitement des lacunes dans les données pour garantir leur complétude.
+- **Encodage des Variables Catégorielles :** Conversion des variables catégorielles en formats numériques, car les modèles d'apprentissage automatique nécessitent des entrées numériques.
+- **Normalisation des Caractéristiques Numériques :** Mise à l'échelle des variables numériques pour assurer l'uniformité et améliorer les performances du modèle.
+
+L'ingénierie des caractéristiques a été employée pour créer de nouvelles variables susceptibles d'améliorer les performances du modèle. Ce processus comprenait :
+- **Mise à l'Échelle des Variables Numériques :** Garantie que les caractéristiques numériques sont à une échelle similaire pour éviter qu'une seule caractéristique domine le modèle.
+- **Encodage des Variables Catégorielles :** Transformation des données catégorielles en représentations numériques, permettant au modèle de traiter ces caractéristiques efficacement.
+
+#### Vérification de la Multicolinéarité
+- **Caractéristiques Numériques :** Le Facteur d'Inflation de la Variance (VIF) a été calculé pour identifier la multicolinéarité parmi les caractéristiques numériques. Les caractéristiques avec des valeurs VIF élevées ont été considérées pour suppression ou transformation.
+- **Caractéristiques Catégorielles :** Des tests du chi-deux ont été effectués pour évaluer la relation entre les caractéristiques catégorielles et la variable cible. L'hypothèse nulle (aucune association entre les caractéristiques) et l'hypothèse alternative (une association existe) ont été testées pour évaluer l'importance des caractéristiques et éviter la redondance.
+
+
+### 6. Validation Croisée, Ajustement et Entraînement des Modèles
+Plusieurs modèles d'apprentissage automatique ont été construits en utilisant des algorithmes de classification : Random Forest, AdaBoost et XGBoost. Ces modèles ont été validés de manière croisée (`StratifiedKFold`) et leurs hyperparamètres ont été ajustés avec `GridSearchCV`, puis entraînés sur le jeu de données d'entraînement pour trouver les meilleurs hyperparamètres pour chaque modèle. Chaque modèle a ensuite été configuré avec les meilleurs hyperparamètres et finalement entraîné sur le jeu de données d'entraînement. Les modèles entraînés ont ensuite été utilisés pour faire des prédictions sur les données d'entraînement et de test.
+
+### 7. Sélection du Modèle - Choisir le Meilleur Modèle
+Les modèles précédemment entraînés avec les meilleurs hyperparamètres ont été évalués selon les métriques de précision, exactitude, rappel et score F1. Pour ce projet, le `Rappel` (Taux de Vrais Positifs) a été choisi comme métrique d'évaluation finale, car la minimisation des `faux négatifs` est cruciale pour détecter les transactions frauduleuses. Le meilleur modèle a été sélectionné en fonction de ses performances en rappel.
+
+### 8. Déploiement
+Le modèle final a été conteneurisé avec Docker et déployé sur AWS. Des pipelines d'Intégration Continue/Déploiement Continu (CI/CD) ont été configurés avec GitHub Actions et les services AWS. Le processus de déploiement comprenait les étapes suivantes :
+
+**Notes** : 
+Exécutez finalement la commande suivante pour tester en local après avoir créé le pipeline de prédiction pour l'interface web avec FastAPI ou Streamlit
 ```bash
 python app.py
-or
+ou
 streamlit run app_streamlit.py
 ```
 ```bash
-open up you local host and port
+ouvrir votre hôte local et le port
 ```
 
 
-		
-**Docker** Notes
+	
+**Notes Docker**
 
-Build an Image from a Dockerfile
+Construire une image à partir d'un Dockerfile
 ```bash
 docker build -t aml-streamlit-app .
 ```
-List local images
+Lister les images locales
 ```bash
 docker images
 ```
-Delete an image
+Supprimer une image
 ```bash
-docker rmi <image_name>
+docker rmi <nom_image>
 ```
-Remove all unused images
+Supprimer toutes les images inutilisées
 ```bash
 docker image prune
 ```
-Run a container with and publish a container’s port(s) to the host.
+Exécuter un conteneur et publier les ports du conteneur vers l'hôte.
 ```bash
 docker run -p 8501:8501 aml-streamlit-app
-or
-docker run -p 5000:5000 app_name
+ou
+docker run -p 5000:5000 nom_app
 ```
 ```bash
-open up your local host and port
+ouvrir votre hôte local et le port
 ```
 
 
-1. **CI/CD Setup with GitHub Actions:**
-   - Configured GitHub Actions workflows in the `.github/workflows` directory, the `main.yaml` file, to automate the build, test, and deployment stages.
+1. **Configuration CI/CD avec GitHub Actions :**
+   - Configuration des workflows GitHub Actions dans le répertoire `.github/workflows`, le fichier `main.yaml`, pour automatiser les étapes de construction, de test et de déploiement.
 
-2. **AWS Console Setup:**
-   - **Login to AWS Console:** Accessed the AWS Management Console to set up required resources.
-   - **IAM User Creation:** Created an IAM user with permissions for deployment:
-     - `AmazonEC2ContainerRegistryFullAccess`: Full access to Amazon Elastic Container Registry (ECR).
-     - `AmazonEC2FullAccess`: Full access to Amazon EC2.
+2. **Configuration de la Console AWS :**
+   - **Connexion à la Console AWS :** Accès à la Console de gestion AWS pour configurer les ressources nécessaires.
+   - **Création d'un Utilisateur IAM :** Création d'un utilisateur IAM avec les permissions de déploiement :
+     - `AmazonEC2ContainerRegistryFullAccess` : Accès complet à Amazon Elastic Container Registry (ECR).
+     - `AmazonEC2FullAccess` : Accès complet à Amazon EC2.
 
-3. **Elastic Container Registry (ECR) Setup:**
-   - Created an ECR repository for storing Docker images.
-   - **ECR Repo URI:** `767397970670.dkr.ecr.us-east-1.amazonaws.com/aml_fraud_detector-container`
+3. **Configuration d'Elastic Container Registry (ECR) :**
+   - Création d'un référentiel ECR pour stocker les images Docker.
+   - **URI du Référentiel ECR :** `767397970670.dkr.ecr.us-east-1.amazonaws.com/aml_fraud_detector-container`
 
-4. **EC2 Instance Setup:**
-   - Create EC2 (Ubuntu): Virtual machine in the AWS cloud
-   - Launched an EC2 instance (Ubuntu) to run the application.
-   - **Connect to EC2 Instance:** Built Docker image, pushed it to ECR, and launched it on EC2.
-		- **Description**: About the deployment
-		1. Build docker image of the source code
-		2. Push  docker image to ECR
-		3. Launch EC2 
-		4. Pull  image from ECR in EC2
-		5. Launch docker image in EC2
+4. **Configuration de l'Instance EC2 :**
+   - Créer EC2 (Ubuntu) : Machine virtuelle dans le cloud AWS
+   - Lancement d'une instance EC2 (Ubuntu) pour exécuter l'application.
+   - **Connexion à l'Instance EC2 :** Construction de l'image Docker, envoi vers ECR et lancement sur EC2.
+		- **Description** : À propos du déploiement
+		1. Construire l'image docker du code source
+		2. Envoyer l'image docker vers ECR
+		3. Lancer EC2
+		4. Récupérer l'image depuis ECR dans EC2
+		5. Lancer l'image docker dans EC2
 
-		- Docker setup in EC2
+		- Configuration Docker dans EC2
 		```bash
-		# optional
+		# optionnel
 		sudo apt-get update -y
 		sudo apt-get upgrade
 
-		# Required
+		# Requis
 		curl -fsSL https://get.docker.com -o get-docker.sh
 		sudo sh get-docker.sh
 		sudo usermod -aG docker ubuntu
 		newgrp docker
 		```
 
-5. Configure EC2 as self-hosted runner in GitHub
-	- Now, Go to GitHub 
+5. Configurer EC2 comme exécuteur auto-hébergé dans GitHub
+	- Maintenant, aller sur GitHub
 ```bash
-	setting > actions > runner > new self hosted runner > choose os (Linux) > then run command one by one
+	paramètres > actions > runner > nouveau runner auto-hébergé > choisir le système d'exploitation (Linux) > puis exécuter les commandes une par une
 ```
 	
-6. Setup github secrets:
+6. Configurer les secrets GitHub :
 ```bash
-	setting > Secrets and variables > actions > New repository secret (in main screen)	
+	paramètres > Secrets et variables > actions > Nouveau secret de référentiel (dans l'écran principal)	
 
 		AWS_ACCESS_KEY_ID=
 		AWS_SECRET_ACCESS_KEY=
@@ -160,50 +160,50 @@ open up your local host and port
 
 
 
-## Web Interfaces
-Two web interfaces were developed to interact with the model:
-- **FastAPI:** A high-performance web framework for building APIs with Python, used to create an API endpoint for real-time fraud detection.
-- **Streamlit:** An open-source app framework for machine learning and data science projects, used to build an interactive web application for visualizing results and interacting with the model.
+## Interfaces Web
+Deux interfaces web ont été développées pour interagir avec le modèle :
+- **FastAPI :** Un framework web haute performance pour la création d'API avec Python, utilisé pour créer un point de terminaison API pour la détection de fraude en temps réel.
+- **Streamlit :** Un framework d'application open-source pour les projets d'apprentissage automatique et de science des données, utilisé pour créer une application web interactive permettant de visualiser les résultats et d'interagir avec le modèle.
 
-## Tools and Technologies
-- **Data Processing:** Python, Pandas, NumPy, Scikit-learn
-- **Modeling:** Random Forest, XGBoost, AdaBoost
-- **Hyperparameter Tuning:** Grid Search, Cross-Validation
-- **Deployment:** Docker, AWS (EC2, ECR), GitHub Actions
-- **Web Interfaces:** FastAPI, Streamlit
-- **Version Control and Experiment Tracking:** GitHub, DVC, MLflow
+## Outils et Technologies
+- **Traitement des Données :** Python, Pandas, NumPy, Scikit-learn
+- **Modélisation :** Random Forest, XGBoost, AdaBoost
+- **Ajustement des Hyperparamètres :** Grid Search, Validation Croisée
+- **Déploiement :** Docker, AWS (EC2, ECR), GitHub Actions
+- **Interfaces Web :** FastAPI, Streamlit
+- **Contrôle de Version et Suivi des Expériences :** GitHub, DVC, MLflow
 
-## Outcome
+## Résultats
 
-The project resulted in a robust machine learning model that significantly enhanced the detection of fraudulent transactions, effectively reducing both false positives and false negatives. The model was successfully deployed using Docker on AWS, leveraging ECR and EC2 instances, and was integrated into a CI/CD pipeline with GitHub Actions to ensure continuous updates and monitoring.
+Le projet a abouti à un modèle d'apprentissage automatique robuste qui a considérablement amélioré la détection des transactions frauduleuses, en réduisant efficacement les faux positifs et les faux négatifs. Le modèle a été déployé avec succès en utilisant Docker sur AWS, en exploitant les instances ECR et EC2, et a été intégré dans un pipeline CI/CD avec GitHub Actions pour assurer des mises à jour et une surveillance continues.
 
-MLflow was used for experiment tracking, allowing the team to log and compare different model versions and their performance metrics. It provided valuable insights into model evaluation by tracking parameters, metrics, and artifacts, which aided in making informed decisions during model tuning and selection.
+MLflow a été utilisé pour le suivi des expériences, permettant à l'équipe d'enregistrer et de comparer différentes versions de modèles et leurs métriques de performance. Il a fourni des informations précieuses sur l'évaluation des modèles en suivant les paramètres, les métriques et les artefacts, ce qui a aidé à prendre des décisions éclairées lors de l'ajustement et de la sélection des modèles.
 
-The web interfaces enabled users to easily determine whether a transaction is fraudulent or legitimate based on its details. These interfaces were developed using FastAPI for API-based access and Streamlit for an interactive, web-based experience, ensuring they were user-friendly and flexible.
+Les interfaces web ont permis aux utilisateurs de déterminer facilement si une transaction est frauduleuse ou légitime en fonction de ses détails. Ces interfaces ont été développées en utilisant FastAPI pour un accès basé sur une API et Streamlit pour une expérience web interactive, garantissant qu'elles étaient conviviales et flexibles.
 
 
 
 ```bash
-Author: Robins Yadav
+Auteur : Robins Yadav
 Data Scientist
 
 ```
 
 
 
-#### Project setup Notes
-- Setup the GitHub repository (creating repo and cloning repo locally)
-	by creating a new repository on GitHub or by creating a new directory, and initialize it
+#### Notes de Configuration du Projet
+- Configurer le référentiel GitHub (création et clonage du référentiel en local)
+	en créant un nouveau référentiel sur GitHub ou en créant un nouveau répertoire, et l'initialiser
 	```
-	echo "# projectname" >> README.md or touch README.md
+	echo "# nomprojet" >> README.md ou touch README.md
 	git init
 	git add README.md
-	git commit -m "first commit"
+	git commit -m "premier commit"
 	git branch -M main
-	git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY-NAME.git
+	git remote add origin https://github.com/VOTRE-NOM-UTILISATEUR/NOM-DE-VOTRE-RÉFÉRENTIEL.git
 	git push -u origin main
 	```
-- Template (Deployable code) using `template.py`
+- Modèle (Code déployable) utilisant `template.py`
 	``` 
 	- aml_fraud_detector
 		- components
@@ -226,7 +226,7 @@ Data Scientist
 			- main_utils.py
 	
 	```
-- Requirements
+- Prérequis
 ```bash
 conda create -p venv python=3.8 -y
 ```
@@ -235,48 +235,48 @@ conda activate venv
 ```
 ```bash
 pip install -r requirements.txt
-Note: -e . at the end in requirements.txt file -> This is for `setup.py` file
+Note : -e . à la fin dans le fichier requirements.txt -> Ceci est pour le fichier `setup.py`
 ```
 ```bash
 python app.py
-or
+ou
 streamlit run app_streamlit.py
 ```
 ```bash
-open up you local host and port
+ouvrir votre hôte local et le port
 ```
-- Database setup - MongoDB
-	- create project `aml_fraud_detector_mongoDB`
-		- create a cluster `cluster-aml-fraud-detector`
-		- Setup Network Access
-	- Downloaded data from kaggle and insert or upload the data to the MongoDB database (Atlas)
+- Configuration de la base de données - MongoDB
+	- créer le projet `aml_fraud_detector_mongoDB`
+		- créer un cluster `cluster-aml-fraud-detector`
+		- Configurer l'accès réseau
+	- Télécharger les données depuis Kaggle et insérer ou téléverser les données dans la base de données MongoDB (Atlas)
 
-#### Logger and Exceptions setup
-- Create directories for logger and exception: The logger and exception will be imported from here throughout the projects
+#### Configuration du Logger et des Exceptions
+- Créer des répertoires pour le logger et les exceptions : Le logger et les exceptions seront importés depuis ici tout au long des projets
 	- aml_fraud_detector
 		- logger
-			- __init__.py -> logger related codes
+			- __init__.py -> codes relatifs au logger
 		- exception
-			- __init__.py -> expception related codes
+			- __init__.py -> codes relatifs aux exceptions
 
 
 
-#### Workflows 
+#### Flux de Travail
 
-In progress
-1. constants
-2. entity
+En cours
+1. constantes
+2. entité
 
 
-1. Update config.yaml
-2. Update secrets.yaml [Optional]
-3. Update params.yaml
-4. Update the entity
-5. Update the configuration manager in src config
-6. Update the components
-7. Update the pipeline 
-8. Update the main.py
-9. Update the dvc.yaml
+1. Mettre à jour config.yaml
+2. Mettre à jour secrets.yaml [Optionnel]
+3. Mettre à jour params.yaml
+4. Mettre à jour l'entité
+5. Mettre à jour le gestionnaire de configuration dans src config
+6. Mettre à jour les composants
+7. Mettre à jour le pipeline
+8. Mettre à jour main.py
+9. Mettre à jour dvc.yaml
 
 
 
@@ -289,9 +289,9 @@ In progress
 #### DagsHub
 [DagsHub](https://dagshub.com/) 
 
-MLflow is used for tracking experiments, logging metrics, parameters, and artifacts. Integrating DagsHub with MLflow allows you to track machine learning experiments and their associated data and models in one place.
+MLflow est utilisé pour le suivi des expériences, l'enregistrement des métriques, des paramètres et des artefacts. L'intégration de DagsHub avec MLflow vous permet de suivre les expériences d'apprentissage automatique et leurs données et modèles associés en un seul endroit.
 
-Run this to export as env variables:
+Exécuter ceci pour exporter en tant que variables d'environnement :
 
 ```bash
 export MLFLOW_TRACKING_URI=https://dagshub.com/robinyUArizona/DL-EndToEnd-Project.mlflow
@@ -308,7 +308,7 @@ python script.py
 
 #### DVC 
 [DVC](https://dvc.org/)
-Open-source version control system for Data Science and Machine Learning projects. Git-like experience to organize your data, models, and experiments.
+Système de contrôle de version open-source pour les projets de Data Science et d'Apprentissage Automatique. Une expérience similaire à Git pour organiser vos données, modèles et expériences.
 ```bash
 1. dvc init
 2. dvc repro
@@ -317,7 +317,7 @@ Open-source version control system for Data Science and Machine Learning project
 
 
 ```bash
-Author: Robins Yadav
+Auteur : Robins Yadav
 Data Scientist
 
 ```

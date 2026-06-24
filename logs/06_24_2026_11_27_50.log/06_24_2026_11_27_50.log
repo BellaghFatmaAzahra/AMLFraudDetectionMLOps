@@ -1,0 +1,15 @@
+[ 2026-06-24 11:27:52,889] 97 werkzeug - WARNING -  * Debugger is active!
+[ 2026-06-24 11:27:52,891] 97 werkzeug - INFO -  * Debugger PIN: 139-898-360
+[ 2026-06-24 11:27:58,303] 39 root - INFO - Exception Occured in load_object function utils
+[ 2026-06-24 11:27:58,315] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 11:27:58] "[35m[1mPOST /predictdata HTTP/1.1[0m" 500 -
+[ 2026-06-24 11:27:58,424] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 11:27:58] "[36mGET /predictdata?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+[ 2026-06-24 11:27:58,464] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 11:27:58] "[36mGET /predictdata?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+[ 2026-06-24 11:27:58,798] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 11:27:58] "GET /predictdata?__debugger__=yes&cmd=resource&f=console.png&s=tqEYhpomeyB2Nw1Ahpz7 HTTP/1.1" 200 -
+[ 2026-06-24 11:27:59,050] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 11:27:59] "[36mGET /predictdata?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+[ 2026-06-24 11:28:03,091] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 11:28:03] "GET /predictdata HTTP/1.1" 200 -
+[ 2026-06-24 11:28:07,527] 39 root - INFO - Exception Occured in load_object function utils
+[ 2026-06-24 11:28:07,536] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 11:28:07] "[35m[1mPOST /predictdata HTTP/1.1[0m" 500 -
+[ 2026-06-24 11:28:07,821] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 11:28:07] "[36mGET /predictdata?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+[ 2026-06-24 11:28:07,913] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 11:28:07] "[36mGET /predictdata?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+[ 2026-06-24 11:28:08,238] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 11:28:08] "[36mGET /predictdata?__debugger__=yes&cmd=resource&f=console.png&s=tqEYhpomeyB2Nw1Ahpz7 HTTP/1.1[0m" 304 -
+[ 2026-06-24 11:28:08,504] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 11:28:08] "[36mGET /predictdata?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -

@@ -1,0 +1,16 @@
+[ 2026-06-24 12:11:27,884] 97 werkzeug - WARNING -  * Debugger is active!
+[ 2026-06-24 12:11:27,887] 97 werkzeug - INFO -  * Debugger PIN: 117-279-050
+[ 2026-06-24 12:11:31,962] 39 root - INFO - Exception Occured in load_object function utils
+[ 2026-06-24 12:11:31,975] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 12:11:31] "[35m[1mPOST /predictdata HTTP/1.1[0m" 500 -
+[ 2026-06-24 12:11:32,106] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 12:11:32] "[36mGET /predictdata?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+[ 2026-06-24 12:11:32,139] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 12:11:32] "[36mGET /predictdata?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+[ 2026-06-24 12:11:32,510] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 12:11:32] "GET /predictdata?__debugger__=yes&cmd=resource&f=console.png&s=VoHtmQMXDhXIwa3jZNEh HTTP/1.1" 200 -
+[ 2026-06-24 12:11:33,349] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 12:11:33] "[36mGET /predictdata?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+[ 2026-06-24 12:11:35,844] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 12:11:35] "GET /predictdata HTTP/1.1" 200 -
+[ 2026-06-24 12:11:39,115] 39 root - INFO - Exception Occured in load_object function utils
+[ 2026-06-24 12:11:39,124] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 12:11:39] "[35m[1mPOST /predictdata HTTP/1.1[0m" 500 -
+[ 2026-06-24 12:11:39,393] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 12:11:39] "[36mGET /predictdata?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+[ 2026-06-24 12:11:39,486] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 12:11:39] "[36mGET /predictdata?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+[ 2026-06-24 12:11:39,816] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 12:11:39] "[36mGET /predictdata?__debugger__=yes&cmd=resource&f=console.png&s=VoHtmQMXDhXIwa3jZNEh HTTP/1.1[0m" 304 -
+[ 2026-06-24 12:11:40,082] 97 werkzeug - INFO - 127.0.0.1 - - [24/Jun/2026 12:11:40] "[36mGET /predictdata?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+[ 2026-06-24 12:29:59,041] 97 werkzeug - INFO -  * Detected change in 'C:\\Users\\etudiant\\AMLFraudDetectionMLOps\\demo.py', reloading
